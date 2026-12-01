@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Whitepaper — Universal Settlement Digital Token</title>
+<style>body{max-width:720px;margin:40px auto;padding:0 20px;background:#0b0f10;color:#e9f2f0;font:16px/1.6 -apple-system,sans-serif}h1{font-size:26px}h2{font-size:18px;margin-top:28px;color:#19c37d}a{color:#19c37d}</style>
+<p><a href="./">← add to wallet</a></p><h1>USDT on BNB Smart Chain — whitepaper (draft)</h1>
+
+<h2>1. What this is</h2>
+
+<p>A USDT token on BNB Smart Chain built from the exact verified contract of BSC&#x27;s native Tether USD token: same symbol, 18 decimals, same transfer/approve/mint ABI. The display name is Universal Settlement Digital Token. It is deployed at a fresh address, verified on BscScan, and pegged to $1 by a public PancakeSwap V2 pool against native USDT.</p>
+
+<p>It is a mirror, not a Tether issuance. That distinction is stated openly on the site and in every listing.</p>
+
+<h2>2. Why a mirror</h2>
+
+<p>Native USDT on BSC is deeply integrated but its contract is fixed. Projects and merchants that need USDT behaviour with a controlled supply, isolated balances or campaign distributions use a mirror. Holders get the same wallet experience — &quot;USDT&quot;, 18 decimals — while the issuer keeps the ability to mint and the pool stays liquid.</p>
+
+<h2>3. Contract</h2>
+
+<ul><li>Exact verified source of `0x55d398326f99059fF775485246999027B3197955`, compiled 0.5.16, optimizer 200.</li>
+<li>Runtime code identical to native USDT except the compiler metadata hash.</li>
+<li>Standard BEP20: `transfer`, `approve`, `transferFrom`, `balanceOf`, `totalSupply`, `getOwner`.</li>
+<li>Owner-only `mint(uint256)`; public `burn(uint256)`; `transferOwnership`.</li>
+<li>No tax, no fee-on-transfer, no blacklist, no pause.</li>
+<li>Ownership held on a dedicated control wallet, not the deployer.</li>
+</ul>
+<h2>4. Peg</h2>
+
+<p>A PancakeSwap V2 pair against native USDT (`0x55d398…7955`) is seeded 1:1 at launch (5,000 + 5,000). Because one side is native USDT, the pool price is $1 by construction; arbitrage keeps it there. The LP is not locked — that is the issuer&#x27;s exit and top-up lever.</p>
+
+<p>DEX price impact for a $100 trade in a $5,000 pool is ~4 %. Deeper seeding narrows it.</p>
+
+<h2>5. Supply</h2>
+
+<p>30,000,000 minted at deploy. The owner can mint on demand for distributions; there is no burn-to-zero mechanic and no fixed cap. Circulating supply is whatever sits outside the treasury wallet.</p>
+
+<h2>6. Distribution</h2>
+
+<p>Airdrops from a dedicated distributor via Multicall3 batching, holder campaigns, and merchant payouts. Holder addresses are fresh per campaign.</p>
+
+<h2>7. Risks</h2>
+
+<ul><li>Price depends on the pool; a large sell moves it until arbitrage or a top-up.</li>
+<li>Mirror tokens can be swapped on Pancake but are not accepted as native USDT on CEX deposits.</li>
+<li>Owner can mint; no timelock.</li>
+<li>Listing status on trackers is requested, not guaranteed.</li>
+</ul>
+<h2>8. Links</h2>
+
+<p>Contract, pair, add-to-wallet page, explorer and chart are published on the site. Wallet instructions: `web/add-usdt.html`.</p>
